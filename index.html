@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B3B2F">
+  <meta name="description"
+    content="أرشيف رقمي عصري وتفاعلي لتوثيق أسماء أفراد عائلة الحدادين في الأردن والمهجر، مع مخطط شجرة النسب الكامل وتحديد الجد والأجيال.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="شجرة الحدادين">
+  <title>أرشيف عشيرة الحدادين | شجرة النسب والأردن والمهجر</title>
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="apple-touch-icon" href="img/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="العودة إلى الصفحة الرئيسية">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect width="40" height="40" rx="10" fill="#1B3B2F" />
+            <path d="M20 32V17M20 25l-7-5M20 25l7-5M20 19l-5-5M20 19l5-5M14 32h12" stroke="#F4E8CC" stroke-width="1.8"
+              stroke-linecap="round" />
+            <circle cx="20" cy="11" r="3" fill="#B88E46" />
+            <circle cx="13" cy="13" r="2.2" fill="#B88E46" />
+            <circle cx="27" cy="13" r="2.2" fill="#B88E46" />
+            <circle cx="10.5" cy="19.5" r="2.2" fill="#B88E46" />
+            <circle cx="29.5" cy="19.5" r="2.2" fill="#B88E46" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>أرشيف عشيرة الحدادين</strong>
+          <small>الأردن والمهجر</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="topHomeBtn" title="الصفحة الرئيسية">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V21h14V9.5" />
+          </svg>
+          <span>الرئيسية</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="topFindBtn" title="البحث عن اسم">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span>بحث</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="topKinBtn" title="حاسبة صلة القرابة">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>القرابة</span>
+        </button>
+
+        <button type="button" class="btn btn-outline" id="installAppBtn" title="تثبيت أو تحميل الأرشيف عبر المتصفح"
+          aria-label="تثبيت وتحميل الأرشيف">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span class="btn-label">تثبيت وتحميل</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" id="mainContent">
+    <!-- Hero Search Section -->
+    <section class="hero" id="heroSection" aria-label="البحث في الأرشيف">
+      <div class="container hero-inner">
+        <div class="hero-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <path d="M18 30V14M18 22l-6-4M18 22l6-4M18 16l-4.5-4.5M18 16l4.5-4.5" stroke="#B88E46" stroke-width="1.8"
+              stroke-linecap="round" />
+            <circle cx="18" cy="9" r="3" fill="#1B3B2F" />
+            <circle cx="11.5" cy="11" r="2.2" fill="#B88E46" />
+            <circle cx="24.5" cy="11" r="2.2" fill="#B88E46" />
+            <circle cx="9.5" cy="17.5" r="2" fill="#1B3B2F" />
+            <circle cx="26.5" cy="17.5" r="2" fill="#1B3B2F" />
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+
+        <h1 class="hero-title">أرشيف عشيرة الحدادين</h1>
+        <p class="hero-subtitle">منصة رقمية توثّق أسماء أبناء العائلة في الأردن والمهجر، وتُظهر شجرة كل فرد ونسبه الكامل
+          والجد الذي يعود إليه.</p>
+
+        <!-- Search Box -->
+        <div class="search-shell" id="searchShell">
+          <label for="searchInput" class="sr-only">ابحث باسم الفرد أو اسم الأب أو الجد</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="search" id="searchInput" class="search-input"
+              placeholder="ابحث بالاسم الأول أو الكامل أو اسم الجد ..." autocomplete="off" autocapitalize="off"
+              spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-controls="searchResults"
+              aria-expanded="false">
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="مسح البحث" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="نتائج البحث" hidden></div>
+        </div>
+
+        <div class="quick-chips" id="quickChips" aria-label="أجداد وفروع رئيسية" hidden></div>
+
+        <!-- Dynamic Archive Stats -->
+        <div class="stats-grid" id="statsGrid" aria-label="إحصائيات الأرشيف"></div>
+      </div>
+    </section>
+
+    <!-- Person Profile & Tree View -->
+    <section class="person-workspace container" id="personWorkspace" hidden aria-label="ملف الفرد ومخطط الشجرة">
+      <div class="workspace-bar no-print">
+        <div class="workspace-bar-group">
+          <button type="button" class="btn btn-secondary" id="backPersonBtn" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <span>السابق</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="showExplorerBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V21h14V9.5" />
+            </svg>
+            <span>استعراض الأرشيف</span>
+          </button>
+        </div>
+
+        <div class="workspace-actions">
+          <button type="button" class="btn btn-secondary" id="quickShareBtn" title="مشاركة رابط الشخص">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+            </svg>
+            <span>مشاركة</span>
+          </button>
+
+          <button type="button" class="btn btn-outline" id="quickFixBtn" title="إرسال تصحيح لهذا السجل">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>اقترح تصحيحًا</span>
+          </button>
+
+          <div class="export-dropdown">
+            <button type="button" class="btn btn-primary" id="exportMenuBtn" aria-haspopup="menu" aria-expanded="false"
+              aria-controls="exportMenu">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>حفظ وتحميل</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="dropdown-menu" id="exportMenu" role="menu" hidden>
+              <button type="button" role="menuitem" id="actDownloadPng">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <span>تحميل صورة الشجرة (PNG)</span>
+              </button>
+              <button type="button" role="menuitem" id="actSharePng">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+                </svg>
+                <span>مشاركة صورة الشجرة (PNG)</span>
+              </button>
+              <button type="button" role="menuitem" id="actDownloadSvg">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v15" />
+                  <path d="M8 7h8M8 11h8M8 15h4" />
+                </svg>
+                <span>تحميل المخطط المتجهي (SVG)</span>
+              </button>
+              <button type="button" role="menuitem" id="actPrintPdf">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9V2h12v7" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>طباعة / حفظ بصيغة PDF</span>
+              </button>
+              <button type="button" role="menuitem" id="actDownloadTxt">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M8 13h8M8 17h6" />
+                </svg>
+                <span>تحميل بطاقة النسب (TXT)</span>
+              </button>
+              <button type="button" role="menuitem" id="actCopyLink">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <span>نسخ رابط مباشر لهذا الشخص</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity Card -->
+      <article class="identity-card" id="identityCard"></article>
+
+      <!-- View Tabs -->
+      <div class="view-tabs no-print" role="tablist" aria-label="طريقة عرض شجرة الشخص">
+        <button type="button" role="tab" class="tab-btn active" id="tabChartBtn" aria-selected="true"
+          aria-controls="panelChart">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="8.5" y="2" width="7" height="5" rx="1.2" />
+            <rect x="2" y="17" width="6.5" height="5" rx="1.2" />
+            <rect x="15.5" y="17" width="6.5" height="5" rx="1.2" />
+            <path d="M12 7v5M5.25 17v-5h13.5v5" />
+          </svg>
+          <span>مخطط الشجرة</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tabLineageBtn" aria-selected="false"
+          aria-controls="panelLineage">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.5" />
+            <circle cx="12" cy="12" r="2.5" />
+            <circle cx="12" cy="19" r="2.5" />
+            <path d="M12 7.5v2M12 14.5v2" />
+          </svg>
+          <span>سلسلة النسب العمودية</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tabRelativesBtn" aria-selected="false"
+          aria-controls="panelRelatives">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>الأقارب والإخوة</span>
+        </button>
+      </div>
+
+      <!-- Panel: Visual Tree Chart -->
+      <div class="tab-panel" id="panelChart" role="tabpanel" aria-labelledby="tabChartBtn">
+        <div class="chart-toolbar no-print">
+          <div class="spouse-switcher" id="spouseSwitcher" hidden></div>
+          <div class="chart-controls">
+            <button type="button" class="icon-btn" id="zoomOutBtn" aria-label="تصغير المخطط" title="تصغير">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
+            <button type="button" class="icon-btn" id="zoomInBtn" aria-label="تكبير المخطط" title="تكبير">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="centerTreeBtn" aria-label="توسيط الشخص" title="توسيط">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="fullscreenTreeBtn" aria-label="ملء الشاشة" title="ملء الشاشة">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tree-legend" aria-label="دليل ألوان المخطط">
+          <span class="legend-item"><i class="dot dot-focus"></i> الشخص المحدد</span>
+          <span class="legend-item"><i class="dot dot-male"></i> ذكر</span>
+          <span class="legend-hint">اضغط على أي اسم للانتقال إلى شجرته</span>
+        </div>
+
+        <div class="chart-viewport" id="chartViewport" aria-label="مساحة مخطط شجرة العائلة">
+          <div class="chart-canvas" id="chartCanvas"></div>
+        </div>
+
+        <div class="siblings-strip" id="siblingsStrip" hidden></div>
+      </div>
+
+      <!-- Panel: Vertical Lineage Timeline -->
+      <div class="tab-panel" id="panelLineage" role="tabpanel" aria-labelledby="tabLineageBtn" hidden>
+        <div class="panel-card" id="lineageTimelineContainer"></div>
+      </div>
+
+      <!-- Panel: Structured Relatives Directory -->
+      <div class="tab-panel" id="panelRelatives" role="tabpanel" aria-labelledby="tabRelativesBtn" hidden>
+        <div id="relativesDirectoryContainer"></div>
+      </div>
+    </section>
+
+    <!-- Search Results Page -->
+    <section class="search-page container" id="searchPageSection" hidden aria-label="نتائج البحث">
+      <div class="workspace-bar search-page-bar">
+        <div class="search-page-heading">
+          <h2 id="searchPageTitle">نتائج البحث</h2>
+          <span class="count-pill" id="searchPageCount">0</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="closeSearchPageBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+          <span>إغلاق النتائج</span>
+        </button>
+      </div>
+      <div class="people-grid search-page-grid" id="searchPageGrid"></div>
+    </section>
+
+    <!-- Archive Explorer Section -->
+    <section class="explorer container" id="explorerSection" aria-label="استعراض الفروع والأفراد">
+      <div class="explorer-tabs" role="tablist" aria-label="أقسام الاستعراض">
+        <button type="button" role="tab" class="tab-btn active" id="expBranchesBtn" aria-selected="true"
+          aria-controls="expBranchesPanel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18" />
+            <path d="M12 9h6a2 2 0 0 0 2-2V5" />
+            <path d="M12 15H6a2 2 0 0 1-2-2v-2" />
+          </svg>
+          <span>الفروع والأجداد</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="expAlphaBtn" aria-selected="false"
+          aria-controls="expAlphaPanel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h12M3 18h8" />
+          </svg>
+          <span>الفهرس الأبجدي</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="expGenBtn" aria-selected="false"
+          aria-controls="expGenPanel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+            <path d="m2 17 10 5 10-5" />
+            <path d="m2 12 10 5 10-5" />
+          </svg>
+          <span>الأجيال</span>
+        </button>
+      </div>
+
+      <div class="explorer-panel" id="expBranchesPanel" role="tabpanel" aria-labelledby="expBranchesBtn">
+        <div class="branches-grid" id="branchesGrid"></div>
+      </div>
+
+      <div class="explorer-panel" id="expAlphaPanel" role="tabpanel" aria-labelledby="expAlphaBtn" hidden>
+        <div class="filter-bar" id="alphaFilterBar" aria-label="تصفية حسب الحرف الأول"></div>
+        <div class="people-grid" id="alphaPeopleGrid"></div>
+        <div class="pagination" id="alphaPagination"></div>
+      </div>
+
+      <div class="explorer-panel" id="expGenPanel" role="tabpanel" aria-labelledby="expGenBtn" hidden>
+        <div class="filter-bar" id="genFilterBar" aria-label="تصفية حسب الجيل"></div>
+        <div class="people-grid" id="genPeopleGrid"></div>
+        <div class="pagination" id="genPagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <p class="footer-brand">أرشيف عشيرة الحدادين — الأردن والمهجر</p>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openInstallHelpFooterBtn">طريقة التثبيت على الهاتف
+          والكمبيوتر</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Install / Download Modal -->
+  <dialog class="modal" id="installModal" aria-labelledby="installModalTitle">
+    <div class="modal-head">
+      <h2 id="installModalTitle">تثبيت الأرشيف وتحميله عبر المتصفح</h2>
+      <button type="button" class="icon-btn" id="closeInstallModalBtn" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="nativeInstallWrap">
+        <p class="modal-intro">يمكنك تثبيت الأرشيف كتطبيق خفيف على جهازك أو تحميل نسخة من الأسماء الموثّقة:</p>
+        <button type="button" class="btn btn-primary btn-block" id="triggerNativeInstallBtn">تثبيت التطبيق الآن</button>
+        <button type="button" class="btn btn-outline btn-block modal-gap-top" id="downloadDataBtn">تحميل نسخة من الأسماء
+          (JSON)</button>
+        <hr class="modal-divider">
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <strong>على هواتف أندرويد (Chrome / Edge):</strong>
+          <p>افتح قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+        </div>
+        <div class="install-step">
+          <strong>على أجهزة آيفون وآيباد (Safari):</strong>
+          <p>اضغط على زر المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+        </div>
+        <div class="install-step">
+          <strong>على الكمبيوتر (Chrome / Edge):</strong>
+          <p>اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح أو حمّل نسخة البيانات محليًا.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Kinship Calculator Modal -->
+  <dialog class="modal modal-wide" id="kinshipModal" aria-labelledby="kinshipModalTitle">
+    <div class="modal-head">
+      <h2 id="kinshipModalTitle">حاسبة القرابة</h2>
+      <button type="button" class="icon-btn" id="closeKinshipBtn" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="kin-form">
+        <div class="kin-picker">
+          <label for="kinInputA">الشخص الأول</label>
+          <input type="search" id="kinInputA" class="field-input" placeholder="اكتب الاسم أو اسم الأب..."
+            autocomplete="off" spellcheck="false">
+          <div class="kin-dropdown" id="kinResultsA" role="listbox" hidden></div>
+        </div>
+
+        <div class="kin-mid-actions">
+          <button type="button" class="btn btn-secondary kin-mini-btn" id="kinSwapBtn" title="تبديل الشخصين">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m7 16-4-4 4-4M3 12h18M17 8l4 4-4 4" />
+            </svg>
+            <span>تبديل</span>
+          </button>
+          <button type="button" class="btn btn-ghost kin-mini-btn" id="kinUseCurrentBtn" hidden>استخدام الشخص
+            المعروض</button>
+          <button type="button" class="btn btn-ghost kin-mini-btn" id="kinClearBtn">مسح</button>
+        </div>
+
+        <div class="kin-picker">
+          <label for="kinInputB">الشخص الثاني</label>
+          <input type="search" id="kinInputB" class="field-input" placeholder="اكتب الاسم أو اسم الأب..."
+            autocomplete="off" spellcheck="false">
+          <div class="kin-dropdown" id="kinResultsB" role="listbox" hidden></div>
+        </div>
+      </div>
+
+      <div class="kin-output" id="kinOutput" aria-live="polite">
+        <p class="kin-placeholder">ابحث واختر شخصين من القائمة لعرض الجد المشترك وصلة القرابة بينهما.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Suggest Correction Modal -->
+  <dialog class="modal" id="fixModal" aria-labelledby="fixModalTitle">
+    <div class="modal-head">
+      <h2 id="fixModalTitle">اقترح تصحيحًا للسجل</h2>
+      <button type="button" class="icon-btn" id="closeFixModalBtn" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="fix-summary" id="fixRecordSummary"></div>
+
+      <div class="fix-field">
+        <label for="fixTypeSelect">نوع الملاحظة</label>
+        <select id="fixTypeSelect" class="field-input">
+          <option value="تصحيح إملائي في الاسم">تصحيح إملائي في الاسم</option>
+          <option value="إضافة ابن أو فرد ناقص">إضافة ابن أو فرد ناقص</option>
+          <option value="تصحيح ربط الأب أو الجد">تصحيح ربط الأب أو الجد</option>
+          <option value="اسم مكرر أو يحتاج حذف">اسم مكرر أو يحتاج حذف</option>
+          <option value="ملاحظة أخرى">ملاحظة أخرى</option>
+        </select>
+      </div>
+
+      <div class="fix-field">
+        <label for="fixNoteInput">التصحيح المقترح (اختياري)</label>
+        <textarea id="fixNoteInput" class="field-input field-textarea" rows="3"
+          placeholder="مثال: الصواب فلان بن فلان، أو يوجد أخ غير مضاف..."></textarea>
+      </div>
+
+      <div class="fix-actions">
+        <button type="button" class="btn btn-primary btn-block" id="fixWhatsappBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+          </svg>
+          <span>إرسال عبر واتساب</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="fixGoogleFormBtn" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" />
+          </svg>
+          <span>فتح نموذج Google</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="fixCopyBtn">نسخ بيانات التصحيح</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="names/names.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
